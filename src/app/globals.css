@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #14121F;
+  --color-primary-text: #161329;
+  --color-muted-text: #6B6785;
+  --color-bg-base: #F6F4FE;
+  
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-bg-base)] text-[var(--color-primary-text)] font-sans antialiased selection:bg-[#7C6FEA]/20;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-[var(--color-primary-text)];
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#7C6FEA] to-[#4F8EF7];
+  }
+
+  .bg-gradient-accent {
+    @apply bg-gradient-to-r from-[#7C6FEA] to-[#4F8EF7];
+  }
+
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-[0_25px_60px_rgba(30,20,80,0.10)];
+  }
+}
