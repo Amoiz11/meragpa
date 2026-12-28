@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MeraGPA — GPA & CGPA Calculator
+
+A modern, fast, and responsive GPA & CGPA calculator built with **Next.js**, **Tailwind CSS**, and **Supabase**. Calculate semester GPA, cumulative CGPA, explore university grading systems, and export clean PDF transcripts.
+
+**Live Demo:** [https://meragpa.vercel.app](https://meragpa.vercel.app)
+
+## Features
+
+- **GPA Calculator** — Add courses, credit hours, and grades to instantly calculate semester GPA.
+- **CGPA Calculator** — Track multiple semesters and compute your cumulative GPA in real time.
+- **University Grading Systems** — Searchable grading scales for supported universities stored in Supabase.
+- **PDF Transcript Export** — Generate and download formatted transcript PDFs using `jsPDF` and `jspdf-autotable`.
+- **Admin Dashboard** — Manage university grading systems via a protected admin portal.
+- **PWA Support** — Includes web app manifest, icons, and service worker for installability.
+
+## Tech Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router) & [React 19](https://react.dev/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Backend / Database:** [Supabase](https://supabase.com/) (`@supabase/supabase-js`, `@supabase/ssr`)
+- **PDF Generation:** `jspdf` & `jspdf-autotable`
+- **Icons:** `lucide-react`
+- **Deployment:** [Vercel](https://vercel.com/)
+
+## Project Structure
+
+```text
+├── public/                 # Static assets, icons, and service worker
+├── src/
+│   ├── app/
+│   │   ├── admin/          # Admin dashboard & login for managing universities
+│   │   ├── cgpa-calculator/# Multi-semester CGPA calculator page
+│   │   ├── gpa-calculator/ # Semester GPA calculator page
+│   │   ├── grading-system/ # University grading scale reference
+│   │   └── terms/          # Terms page
+│   ├── components/         # UI, layout, calculator, background & PDF components
+│   ├── lib/                # Calculations, constants, and Supabase clients
+│   └── types/              # TypeScript type definitions
+└── supabase_setup.sql      # Database schema setup script
+```
 
 ## Getting Started
 
-First, run the development server:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Amoiz11/meragpa.git
+   cd meragpa
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Configure environment variables**
+   Create a `.env.local` file in the root directory:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is deployed on **Vercel** and connected directly to the `main` branch of this repository for automatic deployments on every push. Make sure the Supabase environment variables are configured in your Vercel project settings.
